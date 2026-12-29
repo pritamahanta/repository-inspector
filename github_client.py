@@ -6,6 +6,7 @@ def fetch_repo(owner: str, name: str):
         f"https://api.github.com/repos/{owner}/{name}",
         timeout=10.0
     )
+    response.raise_for_status()
     data = response.json() 
 
     return {
